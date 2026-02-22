@@ -150,7 +150,14 @@ end
 --     end
 -- end
 
-local GetNearestPixelSize = PixelUtil.GetNearestPixelSize
+function GetNearestPixelSize(desiredPixels, scale)
+    local pixelSize = PixelUtil.GetNearestPixelSize(desiredPixels, scale)
+    -- fix scaling for very small windows
+    if pixelSize == 0 then
+        return 1
+    end
+    return pixelSize
+end
 
 function P.Scale(desiredPixels)
     return GetNearestPixelSize(desiredPixels, CellParent:GetEffectiveScale())
